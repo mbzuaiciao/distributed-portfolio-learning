@@ -20,7 +20,7 @@ For any given target exposure budget $\bar{s} \in [0.30, 0.50, 0.70, 0.90]$:
    Where $z_{\text{epi}, t}$ is the robust trailing z-score. Parameters $(s_{\text{base}}, \lambda_{\text{rel}})$ are calibrated on development data to achieve average exposure equal to $\bar{s}$.
 4. **$M_{10}$ — Matched Volatility Timing**:
    $$s_{10, t} = \min\left(1.0, \, \frac{\sigma_{\text{target}}}{\hat{\sigma}_{\text{hist}, t}}\right)$$
-   Target volatility $`\sigma_{\text{target}}`$ is calibrated so that the mean exposure of $M_{10}$ matches $\bar{s}$ on holdout.
+   Target volatility $\sigma_{\text{target}}$ is calibrated so that the mean exposure of $M_{10}$ matches $\bar{s}$ on holdout.
 5. **$M_{11}$ — Placebo / Permuted Timing Control**:
    1,000 randomized exposure sequences that preserve the exact empirical distribution of $M_9$ while scrambling its temporal alignment.
 6. **$M_{12}$ — Combined Relative Epistemic + Volatility Timing**:

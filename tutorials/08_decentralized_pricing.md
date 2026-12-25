@@ -14,10 +14,10 @@ In this tutorial, we dissect the paper's pricing equations, understand their mat
 > - The price of sub-portfolio component $x_i^j$ associated with underlying asset $z_j$ is given by:
 >   $$p_i^{j*} = \left( \frac{v_i^j}{\sum_{\ell} v_{\ell}^j} + 1 \right) z_j$$
 > - In vector form (Equation 5):
->   $$p^* = \operatorname{inv}(E^T v^*) \odot v^* + \mathbf{1} \odot z$$
+>   $$p^* = \mathop{\mathrm{inv}}\nolimits(E^T v^*) \odot v^* + \mathbf{1} \odot z$$
 > - This markup reflects the marginal contribution of sub-portfolio $i$ to risk reduction.
 > - By applying expectations (Equation 6), this endogenous markup can be overlaid on classical pricing models like CAPM or APT:
->   $$\mathbb{E}[p^*] = \operatorname{inv}(E^T v^*) \odot v^* + \mathbf{1} \odot \mathbb{E}[z]$$
+>   $$\mathbb{E}[p^*] = \mathop{\mathrm{inv}}\nolimits(E^T v^*) \odot v^* + \mathbf{1} \odot \mathbb{E}[z]$$
 
 > [!IMPORTANT]
 > **Our Explanatory Interpretation**:

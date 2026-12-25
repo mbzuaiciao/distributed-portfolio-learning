@@ -46,7 +46,7 @@ $$\mathcal{L}_{\text{pinball}}(y, \hat{q}_\tau) = \max\left(\tau (y - \hat{q}_\t
 ### B. Conditional Value at Risk (Expected Shortfall) Joint Loss
 Following Fissler and Ziegel (2016) and Patton et al. (2019), Expected Shortfall (ES) at level $\alpha$ and Value at Risk (VaR) $v$ can be jointly estimated via a strictly consistent scoring function:
 $$\mathcal{L}_{\text{FZ}}(y, v, e) = -\frac{1}{\alpha e} \mathbf{1}_{\{y \le v\}} (v - y) + \frac{v}{e} + \log(-e) - 1$$
-where $v = \operatorname{VaR}_\alpha(Y)$ and $e = \operatorname{ES}_\alpha(Y) < 0$.
+where $v = \mathop{\mathrm{VaR}}\nolimits_\alpha(Y)$ and $e = \mathop{\mathrm{ES}}\nolimits_\alpha(Y) < 0$.
 
 - Optimizing $\mathcal{L}_{\text{FZ}}$ forces the neural network to explicitly predict downside tail expectation.
 - Epistemic uncertainty derived from Bayesian-LoRA ensembles under $\mathcal{L}_{\text{FZ}}$ directly isolates **epistemic uncertainty over extreme crashes**.

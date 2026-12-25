@@ -14,14 +14,14 @@ In this tutorial, we introduce the mathematical framework used by Papastaikoudis
 > - Node set $\mathcal{V}$ is partitioned as $\mathcal{V} = \{\mathcal{V}_1, \dots, \mathcal{V}_K\}$, where each node corresponds to a local variable component.
 > - Hyperedge set $\mathcal{E}$ represents the underlying assets $|\mathcal{E}| = |A|$. Each hyperedge links all local copies of the same underlying asset.
 > - Vertex degree matrix is $D_V = I_{p \times p}$.
-> - Edge degree matrix is $D_E = E^T E = \operatorname{diag}(|E_1|, \dots, |E_{|A|}|)$.
+> - Edge degree matrix is $D_E = E^T E = \mathop{\mathrm{diag}}\nolimits(|E_1|, \dots, |E_{|A|}|)$.
 > - The normalized hypergraph Laplacian is $L = D_V - E D_E^{-1} E^T = I - E(E^T E)^{-1} E^T$.
 
 > [!IMPORTANT]
 > **Our Explanatory Interpretation**:
 > - Mathematically, $P_E = E(E^T E)^{-1} E^T$ is the **orthogonal projection matrix** onto the column space (range) of the incidence matrix $E$.
-> - Consequently, $L = I - P_E$ is the orthogonal projection onto the **orthogonal complement** $\operatorname{Range}(E)^\perp$.
-> - This provides an immediate, elegant geometric explanation for why $Lx = 0$ enforces consensus: a vector has zero projection onto $\operatorname{Range}(E)^\perp$ if and only if it lies entirely within $\operatorname{Range}(E)$.
+> - Consequently, $L = I - P_E$ is the orthogonal projection onto the **orthogonal complement** $\mathop{\mathrm{Range}}\nolimits(E)^\perp$.
+> - This provides an immediate, elegant geometric explanation for why $Lx = 0$ enforces consensus: a vector has zero projection onto $\mathop{\mathrm{Range}}\nolimits(E)^\perp$ if and only if it lies entirely within $\mathop{\mathrm{Range}}\nolimits(E)$.
 
 > [!TIP]
 > **New Experiments & Critiques Added**:
@@ -115,10 +115,10 @@ $$D_E = E^T E = \begin{pmatrix}
 3 & 0 & 0 \\
 0 & 2 & 0 \\
 0 & 0 & 2
-\end{pmatrix} = \operatorname{diag}(3, 2, 2)$$
+\end{pmatrix} = \mathop{\mathrm{diag}}\nolimits(3, 2, 2)$$
 
 Its inverse is simply:
-$$D_E^{-1} = (E^T E)^{-1} = \operatorname{diag}\left(\frac{1}{3}, \frac{1}{2}, \frac{1}{2}\right)$$
+$$D_E^{-1} = (E^T E)^{-1} = \mathop{\mathrm{diag}}\nolimits\left(\frac{1}{3}, \frac{1}{2}, \frac{1}{2}\right)$$
 
 ### Vertex Degree Matrix $D_V$
 Because each local variable in a sub-portfolio represents exactly one asset, each row of $E$ has exactly one 1. Thus:
@@ -204,7 +204,7 @@ Notice:
 2. **$L^2 = L$**: $L$ is an idempotent projection matrix.
 3. **Eigenvalues**: Exactly 3 eigenvalues are equal to 0, and 4 eigenvalues are equal to 1.
    - The 3 zero eigenvalues correspond to the 3 underlying assets!
-   - The rank of $E$ is 3, so $\dim(\operatorname{Range}(E)) = 3$.
+   - The rank of $E$ is 3, so $\dim(\mathop{\mathrm{Range}}\nolimits(E)) = 3$.
    - The rank of $L$ is $7 - 3 = 4$.
 
 ---

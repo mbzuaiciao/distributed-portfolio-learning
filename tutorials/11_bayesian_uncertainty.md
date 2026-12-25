@@ -15,7 +15,7 @@ In classical portfolio optimization—and in the paper by Papastaikoudis, Watson
 
 In modern quantitative finance and machine learning, point estimates are notoriously brittle. With the advent of **Bayesian deep learning, LoRA adapters, and probabilistic ensembles**, models output a full posterior predictive distribution:
 
-$$p(\mu \mid \mathcal{D}) \sim \left( \mathbb{E}[\mu], \operatorname{Var}(\mu) \right)$$
+$$p(\mu \mid \mathcal{D}) \sim \left( \mathbb{E}[\mu], \mathop{\mathrm{Var}}\nolimits(\mu) \right)$$
 
 giving both expected gains and **epistemic uncertainty** (confidence in the signal).
 
@@ -45,7 +45,7 @@ Imagine two analysts both pitch you an investment idea:
 
 A naive Markowitz optimizer looks only at $\mathbb{E}[\mu] = 0.15$ for both assets, treating them as identical opportunities!
 
-Where should the uncertainty $\operatorname{Var}(\mu)$ enter our multi-desk hypergraph system?
+Where should the uncertainty $\mathop{\mathrm{Var}}\nolimits(\mu)$ enter our multi-desk hypergraph system?
 1. At the **asset signal level** (shrinkage)?
 2. At the **risk covariance level** (parameter variance augmentation)?
 3. At the **allocator governance level** (desk mandate weights $a_i$)?
@@ -57,17 +57,17 @@ Where should the uncertainty $\operatorname{Var}(\mu)$ enter our multi-desk hype
 ## 3. Five Candidate Hypotheses
 
 ### Hypothesis 1: Bayesian Return Shrinkage
-$$\tilde{\mu}_j = \frac{\mu_j}{1 + \kappa \operatorname{Var}(\mu_j)}$$
+$$\tilde{\mu}_j = \frac{\mu_j}{1 + \kappa \mathop{\mathrm{Var}}\nolimits(\mu_j)}$$
 - **Mechanism**: Assets with high epistemic variance are shrunk toward zero (or a prior mean).
 - **Economic Rationale**: You only bet aggressively on assets where you have high predictive confidence.
 
 ### Hypothesis 2: Local Risk Matrix Augmentation
-$$\tilde{Q}_i = Q_i + \gamma \operatorname{diag}(\operatorname{Var}(\mu_i))$$
+$$\tilde{Q}_i = Q_i + \gamma \mathop{\mathrm{diag}}\nolimits(\mathop{\mathrm{Var}}\nolimits(\mu_i))$$
 - **Mechanism**: Epistemic parameter uncertainty is added directly to market covariance $Q_i$.
 - **Economic Rationale**: Rooted in robust optimization (Goldfarb & Iyengar 2003). Parameter estimation error acts as an unhedged volatility factor.
 
 ### Hypothesis 3: Sub-portfolio Mandate Re-weighting
-$$\tilde{a}_i \propto \frac{a_i}{1 + \beta \operatorname{Tr}(\operatorname{Var}(\mu_i))}$$
+$$\tilde{a}_i \propto \frac{a_i}{1 + \beta \mathop{\mathrm{Tr}}\nolimits(\mathop{\mathrm{Var}}\nolimits(\mu_i))}$$
 - **Mechanism**: The firm-level CIO shifts capital weights $a_i$ away from desks whose models are currently experiencing high epistemic noise.
 - **Economic Rationale**: Governance-level risk management. Allocators with cleaner signals receive larger mandates.
 
@@ -86,9 +86,9 @@ $$\tilde{\mu}_j = \mu_j - \alpha \, \mathbb{P}\left(\mu_j < r_{\text{target}} \m
 
 Let's test these candidate mechanisms under controlled conditions using [`run_uncertainty_experiments.py`](file:///Users/xq/Documents/GitHub/distributed-portfolio-learning/experiments/run_uncertainty_experiments.py):
 
-- **Asset 1**: High return ($\mu_1 = 0.30$), but **massive epistemic noise** ($\operatorname{Var}(\mu_1) = 0.20$).
-- **Asset 2**: Moderate return ($\mu_2 = 0.25$), **low epistemic noise** ($\operatorname{Var}(\mu_2) = 0.02$).
-- **Asset 3**: Low return ($\mu_3 = 0.10$), **low epistemic noise** ($\operatorname{Var}(\mu_3) = 0.01$).
+- **Asset 1**: High return ($\mu_1 = 0.30$), but **massive epistemic noise** ($\mathop{\mathrm{Var}}\nolimits(\mu_1) = 0.20$).
+- **Asset 2**: Moderate return ($\mu_2 = 0.25$), **low epistemic noise** ($\mathop{\mathrm{Var}}\nolimits(\mu_2) = 0.02$).
+- **Asset 3**: Low return ($\mu_3 = 0.10$), **low epistemic noise** ($\mathop{\mathrm{Var}}\nolimits(\mu_3) = 0.01$).
 
 ```python
 from experiments.run_uncertainty_experiments import run_uncertainty_study

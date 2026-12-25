@@ -15,7 +15,7 @@ $$s_t^{(k)} = s_{(t + \tau_k) \pmod T}, \quad \tau_k \in \{1, 2, \dots, T-1\}$$
 
 ### Mathematical Properties:
 1. **Identical Sample Moments**:
-   $$\mathbb{E}[\mathbf{s}^{(k)}] = \mathbb{E}[\mathbf{s}], \quad \operatorname{Var}(\mathbf{s}^{(k)}) = \operatorname{Var}(\mathbf{s})$$
+   $$\mathbb{E}[\mathbf{s}^{(k)}] = \mathbb{E}[\mathbf{s}], \quad \mathop{\mathrm{Var}}\nolimits(\mathbf{s}^{(k)}) = \mathop{\mathrm{Var}}\nolimits(\mathbf{s})$$
    Every placebo path has the exact same average cash allocation, volatility of exposure, minimum exposure, and maximum exposure as actual $M_9$.
 2. **Scrambled Information Coupling**:
    Circular shifting completely destroys the causal alignment between $z_{\text{epi}, t}$ and the subsequent market realization $r_{t+1}$, while preserving realistic serial autocorrelation of exposure transitions.

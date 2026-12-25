@@ -83,8 +83,8 @@ $$\min_{x_i} \quad x_i^T Q_i x_i - \mu_i^T x_i \quad \text{s.t.} \quad \mathbf{1
 where $Q_i$ is the sub-matrix of $Q$ corresponding to the assets in $\Sigma_i$.
 
 Because $Q_i$ contains only a subset of the assets and misses cross-covariances with excluded securities, each sub-portfolio faces a different localized risk landscape:
-- In $\Sigma_2$, Asset A is paired only with B. If $\operatorname{Cov}(A, B)$ is high, Desk 2 will down-weight A.
-- In $\Sigma_3$, Asset A is paired only with C. If $\operatorname{Cov}(A, C)$ is low, Desk 3 will load up on A to hedge C.
+- In $\Sigma_2$, Asset A is paired only with B. If $\mathop{\mathrm{Cov}}\nolimits(A, B)$ is high, Desk 2 will down-weight A.
+- In $\Sigma_3$, Asset A is paired only with C. If $\mathop{\mathrm{Cov}}\nolimits(A, C)$ is low, Desk 3 will load up on A to hedge C.
 
 The resulting local allocations will have:
 

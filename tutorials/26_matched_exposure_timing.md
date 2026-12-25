@@ -16,7 +16,7 @@ For any given target exposure budget $\bar{s} \in [0.30, 0.50, 0.70, 0.90]$:
    $$s_{8, t} = \bar{s} \quad \forall t$$
    Allocates a fixed fraction $\bar{s}$ to the base risky portfolio and $1 - \bar{s}$ to cash ($r_{\text{cash}} = 0.0$). $M_8$ has **zero timing skill** by definition, serving as the pure risk-budget control.
 3. **$M_9$ — Relative Epistemic Timing**:
-   $$s_{9, t} = \operatorname{clip}\left(s_{\text{base}} - \lambda_{\text{rel}} \max(0, z_{\text{epi}, t} - \tau), \, 0.0, \, 1.0\right)$$
+   $$s_{9, t} = \mathop{\mathrm{clip}}\nolimits\left(s_{\text{base}} - \lambda_{\text{rel}} \max(0, z_{\text{epi}, t} - \tau), \, 0.0, \, 1.0\right)$$
    Where $z_{\text{epi}, t}$ is the robust trailing z-score. Parameters $(s_{\text{base}}, \lambda_{\text{rel}})$ are calibrated on development data to achieve average exposure equal to $\bar{s}$.
 4. **$M_{10}$ — Matched Volatility Timing**:
    $$s_{10, t} = \min\left(1.0, \, \frac{\sigma_{\text{target}}}{\hat{\sigma}_{\text{hist}, t}}\right)$$

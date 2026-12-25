@@ -18,14 +18,14 @@ where $\Delta = \{w \in \mathbb{R}^m : \sum_j w_j = 1, w_j \ge 0\}$.
 Instead of modifying the directional alpha forecast $\hat{\mu}$, we leave expected returns intact:
 $$\mu_{\text{used}} = \hat{\mu}$$
 and augment the market covariance matrix $Q$ with diagonal epistemic estimation variance:
-$$Q_{\text{robust}} = Q_{\text{market}} + \lambda_{\text{cov}} \operatorname{diag}(\sigma_{\text{epi}}^2)$$
+$$Q_{\text{robust}} = Q_{\text{market}} + \lambda_{\text{cov}} \mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}}^2)$$
 
 where:
-- $\sigma_{\text{epi}, j}^2 = \operatorname{Var}(\mu_j \mid \mathcal{D})$ is the epistemic predictive variance for asset $j$;
+- $\sigma_{\text{epi}, j}^2 = \mathop{\mathrm{Var}}\nolimits(\mu_j \mid \mathcal{D})$ is the epistemic predictive variance for asset $j$;
 - $\lambda_{\text{cov}} \ge 0$ is a risk-aversion hyperparameter tuned strictly on development data.
 
 ### Structural Properties
-1. **Symmetry Preservation**: Because $Q_{\text{market}}$ is symmetric and $\operatorname{diag}(\sigma_{\text{epi}}^2)$ is diagonal, $Q_{\text{robust}}$ is strictly symmetric:
+1. **Symmetry Preservation**: Because $Q_{\text{market}}$ is symmetric and $\mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}}^2)$ is diagonal, $Q_{\text{robust}}$ is strictly symmetric:
    $$Q_{\text{robust}} = Q_{\text{robust}}^T$$
 2. **Positive Semi-Definiteness (PSD)**: For any non-zero vector $z \in \mathbb{R}^m$:
    $$z^T Q_{\text{robust}} z = z^T Q_{\text{market}} z + \lambda_{\text{cov}} \sum_{j=1}^m z_j^2 \sigma_{\text{epi}, j}^2 \ge 0$$

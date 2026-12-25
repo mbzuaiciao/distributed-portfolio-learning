@@ -41,9 +41,9 @@ Is problem (2)–(3) a true **lifted reparameterization** of problem (1), or is 
 
 ## 2. Consensus Parameterizations
 
-Recall from Lemma 5 that $L = I - P_E$ is the orthogonal projection onto $\operatorname{Range}(E)^\perp$. Therefore:
+Recall from Lemma 5 that $L = I - P_E$ is the orthogonal projection onto $\mathop{\mathrm{Range}}\nolimits(E)^\perp$. Therefore:
 
-$$L x = 0 \iff x \in \operatorname{Range}(E)$$
+$$L x = 0 \iff x \in \mathop{\mathrm{Range}}\nolimits(E)$$
 
 Because the columns of the incidence matrix $E \in \mathbb{R}^{p \times m}$ correspond to the $m$ underlying assets, any feasible consensus vector $x$ can be parameterized in two distinct, mathematically precise ways:
 

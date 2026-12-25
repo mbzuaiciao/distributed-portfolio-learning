@@ -19,8 +19,8 @@ Why does this single matrix-vector equation guarantee that all sub-portfolios ag
 
 > [!IMPORTANT]
 > **Our Explanatory Interpretation**:
-> - The null space of $L$ is exactly $\operatorname{Range}(E)$.
-> - Since $E$ maps an underlying $|A|$-dimensional asset vector $z$ to stacked local copies, any vector in $\operatorname{Range}(E)$ must have identical values across all copies of the same asset.
+> - The null space of $L$ is exactly $\mathop{\mathrm{Range}}\nolimits(E)$.
+> - Since $E$ maps an underlying $|A|$-dimensional asset vector $z$ to stacked local copies, any vector in $\mathop{\mathrm{Range}}\nolimits(E)$ must have identical values across all copies of the same asset.
 > - The quadratic form $x^T L x = \frac{1}{2} \sum_{j=1}^{|A|} \frac{1}{|E_j|} \sum_{u, v \in E_j} (x_u - x_v)^2$ directly measures total pairwise disagreement across all shared asset copies!
 
 > [!TIP]
@@ -79,6 +79,7 @@ $$(Lx)_4 = -\frac{1}{3}(0.45) + \frac{2}{3}(0.15) - \frac{1}{3}(0.15) = -0.15 + 
 $$(Lx)_6 = -\frac{1}{3}(0.45) - \frac{1}{3}(0.15) + \frac{2}{3}(0.15) = -0.15 - 0.05 + 0.10 = \mathbf{-0.10}$$
 
 Notice:
+
 $$(Lx) = \begin{pmatrix} +0.20 \\ 0 \\ 0 \\ -0.10 \\ 0 \\ -0.10 \\ 0 \end{pmatrix} \neq \mathbf{0}$$
 
 The norm $\|Lx\|_2 = \sqrt{0.20^2 + (-0.10)^2 + (-0.10)^2} = \sqrt{0.06} \approx 0.245$.
@@ -88,17 +89,17 @@ The norm $\|Lx\|_2 = \sqrt{0.20^2 + (-0.10)^2 + (-0.10)^2} = \sqrt{0.06} \approx
 ## 4. Mathematics: Null Space and Consensus Subspace
 
 ### Theorem: Null Space Characterization
-$$\operatorname{Null}(L) = \operatorname{Range}(E)$$
+$$\mathop{\mathrm{Null}}\nolimits(L) = \mathop{\mathrm{Range}}\nolimits(E)$$
 
 **Proof**:
 Recall $L = I - E(E^T E)^{-1}E^T$.
-1. Suppose $x \in \operatorname{Range}(E)$. Then $x = E z$ for some $z \in \mathbb{R}^{|A|}$.
+1. Suppose $x \in \mathop{\mathrm{Range}}\nolimits(E)$. Then $x = E z$ for some $z \in \mathbb{R}^{|A|}$.
    $$L x = (I - E(E^T E)^{-1}E^T) E z = E z - E (E^T E)^{-1} (E^T E) z = E z - E z = 0$$
-   Thus $\operatorname{Range}(E) \subseteq \operatorname{Null}(L)$.
+   Thus $\mathop{\mathrm{Range}}\nolimits(E) \subseteq \mathop{\mathrm{Null}}\nolimits(L)$.
 2. Suppose $L x = 0$. Then $(I - P_E) x = 0 \implies x = P_E x = E [(E^T E)^{-1} E^T x]$.
-   Letting $z = (E^T E)^{-1} E^T x$, we have $x = E z$, so $x \in \operatorname{Range}(E)$.
-   Thus $\operatorname{Null}(L) \subseteq \operatorname{Range}(E)$.
-3. Therefore $\operatorname{Null}(L) = \operatorname{Range}(E)$. $\blacksquare$
+   Letting $z = (E^T E)^{-1} E^T x$, we have $x = E z$, so $x \in \mathop{\mathrm{Range}}\nolimits(E)$.
+   Thus $\mathop{\mathrm{Null}}\nolimits(L) \subseteq \mathop{\mathrm{Range}}\nolimits(E)$.
+3. Therefore $\mathop{\mathrm{Null}}\nolimits(L) = \mathop{\mathrm{Range}}\nolimits(E)$. $\blacksquare$
 
 ### What Does $x = Ez$ Mean Component-Wise?
 Since $E_{l, j} = 1$ if node $l$ represents asset $j$, the equation $x = E z$ states:
@@ -179,7 +180,7 @@ Notice:
 In $\mathbb{R}^7$, the set of all possible local allocations forms a 7-dimensional space.
 The consensus condition $Lx = 0$ defines a **3-dimensional linear subspace**:
 
-$$\mathcal{C} = \{x \in \mathbb{R}^7 : Lx = 0\} = \operatorname{Range}(E)$$
+$$\mathcal{C} = \{x \in \mathbb{R}^7 : Lx = 0\} = \mathop{\mathrm{Range}}\nolimits(E)$$
 
 Any point outside $\mathcal{C}$ represents an uncoordinated, inconsistent allocation. 
 The vector $Lx$ points directly along the shortest path from the current allocation $x$ back to the consensus subspace $\mathcal{C}$.
@@ -190,7 +191,7 @@ In Tutorial 04, we combine this consensus constraint with the local sub-portfoli
 
 ## What You Should Now Understand
 
-1. Why $Lx = 0$ is mathematically equivalent to $x \in \operatorname{Range}(E)$.
+1. Why $Lx = 0$ is mathematically equivalent to $x \in \mathop{\mathrm{Range}}\nolimits(E)$.
 2. How $Lx$ extracts the deviation of each local allocation copy from the mean across all sub-portfolios sharing that asset.
 3. How to project any inconsistent vector onto the consensus subspace using $P_E = I - L$.
 

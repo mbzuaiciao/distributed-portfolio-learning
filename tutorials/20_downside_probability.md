@@ -50,7 +50,7 @@ When $p_{\text{down}, j} \approx 0$, $g(p) \approx 1$ (zero penalty on confident
 
 ### Method 4: Downside Covariance Inflation
 Instead of modifying expected return, penalize the quadratic risk matrix along downside-prone assets:
-$$Q_{\text{down}} = Q_{\text{market}} + \lambda_{\text{down}} \operatorname{diag}(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$$
+$$Q_{\text{down}} = Q_{\text{market}} + \lambda_{\text{down}} \mathop{\mathrm{diag}}\nolimits(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$$
 
 ---
 

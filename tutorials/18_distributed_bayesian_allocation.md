@@ -116,7 +116,7 @@ Desks with higher predictive confidence exert stronger gravitational pull on the
 ### Hypothesis G2: Uncertainty-Dependent Laplacian Projectors
 Instead of the unweighted incidence projector $P_E = E(E^T E)^{-1}E^T$, define an uncertainty-weighted hypergraph metric:
 $$L(u) = I - E(E^T \Omega_u E)^{-1} E^T \Omega_u$$
-where $\Omega_u = \operatorname{diag}(1 / (1 + \sigma_{\text{epi}}))$. Assets with higher uncertainty are projected with weaker consensus stiffness, allowing more local variance.
+where $\Omega_u = \mathop{\mathrm{diag}}\nolimits(1 / (1 + \sigma_{\text{epi}}))$. Assets with higher uncertainty are projected with weaker consensus stiffness, allowing more local variance.
 
 ### Hypothesis G3: Confidence-Aware Shadow Pricing
 Recall the endogenous asset price formula:

@@ -286,7 +286,7 @@ When evaluated under the **same ground-truth market objective** $J_{\text{market
 
 ### B. Controlled Bayesian Allocation Experiment (Tutorial 14)
 
-We evaluate whether epistemic predictive uncertainty $u_t = \operatorname{Var}(\mu_t \mid \mathcal{D})$ adds economic value when the point forecast $\hat{\mu}_t$ is held **strictly identical** between policies:
+We evaluate whether epistemic predictive uncertainty $u_t = \mathop{\mathrm{Var}}\nolimits(\mu_t \mid \mathcal{D})$ adds economic value when the point forecast $\hat{\mu}_t$ is held **strictly identical** between policies:
 
 $$\tilde{\mu}_{t, j} = \frac{\hat{\mu}_{t, j}}{1 + \lambda_u u_{t, j}}$$
 
@@ -386,7 +386,7 @@ We demonstrated how Bayesian confidence shrinkage naturally integrates into the 
 - Primal-dual consensus dynamics converge to the exact lifted Bayesian optimum ($100.0\%$ numerical agreement).
 - Historical architectural proposals to bridge H1 and H2 (not a current research roadmap):
   1. **Asymmetric / Downside-Only Shrinkage**: Shrink only when $\hat{\mu}_j > 0$ and downside epistemic variance is elevated;
-  2. **Endogenous Risk Augmentation**: Expand localized covariance matrices $Q_i \leftarrow Q_i + \lambda_u \operatorname{diag}(\sigma_{\text{epi}, i}^2)$;
+  2. **Endogenous Risk Augmentation**: Expand localized covariance matrices $Q_i \leftarrow Q_i + \lambda_u \mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}, i}^2)$;
   3. **Confidence-Weighted Consensus**: Weight agent disagreement penalties by relative epistemic certainty.
 
 These proposals do not establish that confidence improves coordination, nor that
@@ -404,9 +404,9 @@ portfolio-style specialist weighting were not escalated. See the
 
 Phase 4 evaluates whether Bayesian-LoRA epistemic uncertainty can be converted into economic portfolio value using decision mappings other than symmetric mean shrinkage:
 
-1. **Method 2 — Bayesian Covariance Inflation**: Leaves expected returns intact ($\hat{\mu}$) and treats epistemic uncertainty as quadratic estimation risk ($Q_{\text{robust}} = Q_{\text{market}} + \lambda_{\text{cov}}^* \operatorname{diag}(\sigma_{\text{epi}}^2)$). [Tutorial 19](tutorials/19_epistemic_risk_vs_alpha.md).
+1. **Method 2 — Bayesian Covariance Inflation**: Leaves expected returns intact ($\hat{\mu}$) and treats epistemic uncertainty as quadratic estimation risk ($Q_{\text{robust}} = Q_{\text{market}} + \lambda_{\text{cov}}^* \mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}}^2)$). [Tutorial 19](tutorials/19_epistemic_risk_vs_alpha.md).
 2. **Method 3 — Downside-Adjusted Alpha**: Computes posterior downside probability $p_{\text{down}} = P(\mu < 0 \mid \mathcal{D})$ and shrinks alpha only when downside probability is elevated ($\tilde{\mu}_j = \hat{\mu}_j \cdot \max(0, 1 - \lambda_{\text{down}}^* p_{\text{down}, j})$). [Tutorial 20](tutorials/20_downside_probability.md).
-3. **Method 4 — Downside Covariance Inflation**: Penalizes covariance along downside-prone assets ($Q_{\text{down}} = Q_{\text{market}} + \lambda_{\text{down}}^* \operatorname{diag}(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$). [Tutorial 21](tutorials/21_decision_mapping_comparison.md).
+3. **Method 4 — Downside Covariance Inflation**: Penalizes covariance along downside-prone assets ($Q_{\text{down}} = Q_{\text{market}} + \lambda_{\text{down}}^* \mathop{\mathrm{diag}}\nolimits(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$). [Tutorial 21](tutorials/21_decision_mapping_comparison.md).
 
 All hyperparameters were tuned strictly on 2022–2023 development data ($\lambda_{\text{cov}}^* = 100.0, \lambda_{\text{down}, 3}^* = 2.0, \lambda_{\text{down}, 4}^* = 0.3$) and frozen before evaluating the 2024–2025 holdout across Seeds 42, 123, 777.
 
@@ -494,7 +494,7 @@ Phase 6 resolves the core question left open by Phase 5:
 We evaluate five policies across three random seeds (`42`, `123`, `777`) on the **2024–2025 frozen holdout** across four calibrated exposure budgets ($\bar{s} \in [0.30, 0.50, 0.70, 0.90]$) with identical cross-sectional base risky weights ($r_{\text{cash}} = 0.0$):
 - **$M_0$ (Full Risk Baseline)**: $s_t = 1.0$.
 - **$M_8$ (Constant Matched Exposure)**: $s_t = \bar{s}$ (pure risk-budget control).
-- **$M_9$ (Relative Epistemic Timing)**: $s_t = \operatorname{clip}(s_{\text{base}} - \lambda_{\text{rel}} \max(0, z_{\text{epi}, t} - \tau), 0, 1)$ using trailing 8-week robust MAD z-scores frozen from dev tuning.
+- **$M_9$ (Relative Epistemic Timing)**: $s_t = \mathop{\mathrm{clip}}\nolimits(s_{\text{base}} - \lambda_{\text{rel}} \max(0, z_{\text{epi}, t} - \tau), 0, 1)$ using trailing 8-week robust MAD z-scores frozen from dev tuning.
 - **$M_{10}$ (Matched Volatility Timing)**: $s_t = \min(1.0, \sigma_{\text{target}} / \hat{\sigma}_{\text{hist}, t})$ calibrated to match $M_9$'s mean exposure.
 - **$M_{11}$ (Placebo Controls)**: 1,000 circular shift permutations preserving exact empirical distribution of $M_9$.
 - **$M_{12}$ (Combined Matched)**: Combined relative epistemic + volatility timing matched to $\bar{s}$.

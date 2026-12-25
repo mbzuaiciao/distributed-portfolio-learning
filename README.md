@@ -26,7 +26,7 @@ This repository serves twelve core purposes:
 8. **Base-Portfolio Churn Diagnostic**:
    - Deconstruct the root cause of underlying risky portfolio turnover (~72x/year traded, 104x/year base); mathematically prove holding overlap identities, audit weekly earnings announcement panel disjointness, and diagnose optimizer corner behavior.
 9. **Multi-Week Cohort Stacking & Signal Persistence**:
-   - Investigate post-earnings predictive signal decay across horizons ($H \in [1, 2, 4, 8, 13]$) to slash structural portfolio churn; mathematically prove turnover scaling identities ($\text{TO}_{\text{base}} = 2(1 - \text{Overlap})$), establish economic frontiers, and confirm that epistemic timing overlays remain potent on top of stacked cohort portfolios.
+   - Investigate post-earnings predictive signal decay across horizons ($H \in [1, 2, 4, 8, 13]$) to slash structural portfolio churn; mathematically prove turnover scaling identities ($`\text{TO}_{\text{base}} = 2(1 - \text{Overlap})`$), establish economic frontiers, and confirm that epistemic timing overlays remain potent on top of stacked cohort portfolios.
 10. **Cohort Return Construction & H=1 Reproduction Audit**:
     - Formally verify that multi-week cohort returns are calculated from mark-to-market weekly steps without cumulative reuse; assert exact machine-precision reproduction between $H=1$ and Phase 8.3 ($M_8$ 3-seed mean Sharpe $1.508$, Return $30.98\%$, Vol $20.57\%$), resolve the asset-return mapping bug on timestamp ties, and confirm that volatility reduction is driven by cross-cohort diversification ($N_{\text{eff}}$ increases from $3.6$ to $12.0$).
 11. **Frozen 2026 Confirmation Protocol**:
@@ -337,7 +337,7 @@ We ingest out-of-sample predictions from Bayesian-LoRA models across three rando
 
 ### Part C: Hypothesis H1 — Informational Value (Tutorial 16)
 
-We evaluate whether out-of-sample epistemic uncertainty $\sigma_{\text{epi}, t}$ predicts realized absolute forecast error $|\hat{\mu}_t - r_{t+1}|$:
+We evaluate whether out-of-sample epistemic uncertainty $\sigma_{\text{epi}, t}$ predicts realized absolute forecast error $`|\hat{\mu}_t - r_{t+1}|`$:
 
 | Metric | Seed 42 | Seed 123 | Seed 777 | Mean $\pm$ Std | Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -404,9 +404,9 @@ portfolio-style specialist weighting were not escalated. See the
 
 Phase 4 evaluates whether Bayesian-LoRA epistemic uncertainty can be converted into economic portfolio value using decision mappings other than symmetric mean shrinkage:
 
-1. **Method 2 — Bayesian Covariance Inflation**: Leaves expected returns intact ($\hat{\mu}$) and treats epistemic uncertainty as quadratic estimation risk ($Q_{\text{robust}} = Q_{\text{market}} + \lambda_{\text{cov}}^* \mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}}^2)$). [Tutorial 19](tutorials/19_epistemic_risk_vs_alpha.md).
+1. **Method 2 — Bayesian Covariance Inflation**: Leaves expected returns intact ($\hat{\mu}$) and treats epistemic uncertainty as quadratic estimation risk ($`Q_{\text{robust}} = Q_{\text{market}} + \lambda_{\text{cov}}^* \mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}}^2)`$). [Tutorial 19](tutorials/19_epistemic_risk_vs_alpha.md).
 2. **Method 3 — Downside-Adjusted Alpha**: Computes posterior downside probability $p_{\text{down}} = P(\mu < 0 \mid \mathcal{D})$ and shrinks alpha only when downside probability is elevated ($\tilde{\mu}_j = \hat{\mu}_j \cdot \max(0, 1 - \lambda_{\text{down}}^* p_{\text{down}, j})$). [Tutorial 20](tutorials/20_downside_probability.md).
-3. **Method 4 — Downside Covariance Inflation**: Penalizes covariance along downside-prone assets ($Q_{\text{down}} = Q_{\text{market}} + \lambda_{\text{down}}^* \mathop{\mathrm{diag}}\nolimits(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$). [Tutorial 21](tutorials/21_decision_mapping_comparison.md).
+3. **Method 4 — Downside Covariance Inflation**: Penalizes covariance along downside-prone assets ($`Q_{\text{down}} = Q_{\text{market}} + \lambda_{\text{down}}^* \mathop{\mathrm{diag}}\nolimits(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)`$). [Tutorial 21](tutorials/21_decision_mapping_comparison.md).
 
 All hyperparameters were tuned strictly on 2022–2023 development data ($\lambda_{\text{cov}}^* = 100.0, \lambda_{\text{down}, 3}^* = 2.0, \lambda_{\text{down}, 4}^* = 0.3$) and frozen before evaluating the 2024–2025 holdout across Seeds 42, 123, 777.
 
@@ -530,7 +530,7 @@ We evaluate five policies across three random seeds (`42`, `123`, `777`) on the 
    At the 50% budget, Seed 777 actual timing beat **100.0% of placebos** ($p < 0.001$).
 4. **Timing Selectivity (Part F)**:
    Relative epistemic uncertainty cuts exposure ahead of crashes while maintaining full participation in rallies:
-   - Worst 10% weeks exposure was $50.8\% - 54.4\%$ vs $59.4\% - 67.4\%$ in best 10% weeks ($\text{Selectivity Ratio} = \mathbf{0.75 - 0.87}$).
+   - Worst 10% weeks exposure was $50.8\% - 54.4\%$ vs $59.4\% - 67.4\%$ in best 10% weeks ($`\text{Selectivity Ratio} = \mathbf{0.75 - 0.87}`$).
 5. **Secondary Track: Asymmetric Downside Target**:
    Directly predicting earnings drop probability ($p_{\text{down}}$) yields marginal calibration and AP gains over symmetric $\sigma_{\text{epi}}$ ($0.374$ vs $0.343$), but directionally remains bounded near $\text{AUROC} \approx 0.60$.
 6. **Scientific Decision Tree Verdict**: **OUTCOME A (Confirmed Dynamic Timing Value)**.
@@ -970,7 +970,7 @@ $$\text{Interaction Netting} = \left(s_t \text{TO}_{\text{comp}, t} + |\Delta s_
 | **$M_{13}$ Frozen Hysteresis** | $102.49$ | $73.25$ | $6.63$ | $79.88$ | **$73.25$** | $6.63$ | **True** ($73.25 < 79.88$) |
 
 **Mathematical Insight**:
-- For constant exposure ($M_8$), $\text{TO}_{\text{actual}} = \bar{s} \times \text{TO}_{\text{comp}} = 0.7073 \times 102.49 = 72.49$.
+- For constant exposure ($M_8$), $`\text{TO}_{\text{actual}} = \bar{s} \times \text{TO}_{\text{comp}} = 0.7073 \times 102.49 = 72.49`$.
 - Under dynamic timing ($M_9$ and $M_{13}$), when exposure reductions occur simultaneously with cross-sectional selling of high-beta assets, internal trades **net out**, lowering actual physical turnover below the naive sum of bounds.
 
 ---
@@ -1118,9 +1118,9 @@ This table is declared as the **single authoritative reference** for Phase 8 fin
 
 | Policy | Annual Return | Annual Volatility | Sharpe Ratio | Sortino Ratio | Max Drawdown | Mean Net Utility | Annual Traded TO | Annual TC Drag | Net Economic Benefit |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **$M_8$ Constant** | $31.05\%$ [$24.93\%$] | $20.61\%$ [$20.92\%$] | $1.508$ [$1.191$] | $2.843$ [$2.167$] | $-10.88\%$ [$-10.50\%$] | $-0.000394$ [$-0.001699$] | $72.56$ [$72.49$] | $725.6\text{ bps}$ [$724.9\text{ bps}$] | $0.00\%$ [$0.00\%$] |
-| **$M_9$ Raw Continuous** | $37.14\%$ [$28.10\%$] | $21.37\%$ [$20.97\%$] | $1.739$ [$1.340$] | $3.437$ [$2.453$] | $-10.02\%$ [$-10.83\%$] | $+0.000458$ [$-0.001363$] | $72.35$ [$72.28$] | $723.5\text{ bps}$ [$722.8\text{ bps}$] | $+8.08\%$ [$+4.21\%$] |
-| **$M_{13}$ Hysteresis Matched** | **$36.53\%$ [$28.52\%$]** | **$21.08\%$ [$20.33\%$]** | **$1.732$ [$1.403$]** | **$3.459$ [$2.418$]** | **$-10.24\%$ [$-11.79\%$]** | **$+0.000599$ [$-0.001048$]** | **$72.40$ [$72.29$]** | **$724.0\text{ bps}$ [$722.9\text{ bps}$]** | **$+7.26\%$ [$+4.77\%$]** |
+| **$M_8$ Constant** | $31.05\%$ [$24.93\%$] | $20.61\%$ [$20.92\%$] | $1.508$ [$1.191$] | $2.843$ [$2.167$] | $-10.88\%$ [$-10.50\%$] | $-0.000394$ [$-0.001699$] | $72.56$ [$72.49$] | $725.6\text{ bps}$ [$`724.9\text{ bps}`$] | $0.00\%$ [$0.00\%$] |
+| **$M_9$ Raw Continuous** | $37.14\%$ [$28.10\%$] | $21.37\%$ [$20.97\%$] | $1.739$ [$1.340$] | $3.437$ [$2.453$] | $-10.02\%$ [$-10.83\%$] | $+0.000458$ [$-0.001363$] | $72.35$ [$72.28$] | $723.5\text{ bps}$ [$`722.8\text{ bps}`$] | $+8.08\%$ [$+4.21\%$] |
+| **$M_{13}$ Hysteresis Matched** | **$36.53\%$ [$28.52\%$]** | **$21.08\%$ [$20.33\%$]** | **$1.732$ [$1.403$]** | **$3.459$ [$2.418$]** | **$-10.24\%$ [$-11.79\%$]** | **$+0.000599$ [$-0.001048$]** | **$72.40$ [$72.29$]** | **$724.0\text{ bps}$ [$`722.9\text{ bps}`$]** | **$+7.26\%$ [$+4.77\%$]** |
 
 *Format: Values represent the **3-Seed Arithmetic Mean** (Seeds 42, 123, 777), with **Seed 42 Master Ledger** shown in brackets.*  
 *Evaluation Parameters: 69 weekly periods (2024-W01 to 2025-W20), annualization factor $52.0$, brokerage friction $10\text{ bps}$ on actual risky traded volume, cash return $0\%$, target exposure $\bar{s}=0.7073$, frozen hysteresis thresholds $\tau_{\text{enter}}=1.2, \tau_{\text{exit}}=0.2$.*
@@ -1157,7 +1157,7 @@ We define:
 
 **Mathematical Theorem**: For any two portfolios on the unit simplex ($\sum_j q_{j,t} = \sum_j q_{j,t-1} = 1$):
 $$\text{TO}_{\text{base}, t} \equiv 2 \times (1 - \text{Overlap}_t)$$
-*Proof*: Using $|a - b| = a + b - 2\min(a, b)$ for non-negative $a, b \ge 0$:
+*Proof*: Using $`|a - b| = a + b - 2\min(a, b)`$ for non-negative $a, b \ge 0$:
 $$\sum_j |q_{j,t} - q_{j,t-1}| = \sum_j q_{j,t} + \sum_j q_{j,t-1} - 2\sum_j \min(q_{j,t}, q_{j,t-1}) = 1 + 1 - 2\,\text{Overlap}_t = 2(1 - \text{Overlap}_t). \quad \blacksquare$$
 
 **Empirical Holdout Audit** (`artifacts/phase8_4_base_churn/holding_overlap.csv`):
@@ -1283,7 +1283,7 @@ Phase 9 executes a rigorous, end-to-end accounting audit of the cost-aware timin
 
 ### 2. Turnover & Transaction Cost Reconciliation
 
-In portfolio accounting, brokers charge execution commissions and spreads on **trades of risky securities**, not on internal cash transfers. Charging fees on $\text{TO}_{\text{total}} = \text{TO}_{\text{risky}} + \text{TO}_{\text{cash}}$ double-penalizes macro exposure shifts. Under the audited canonical convention:
+In portfolio accounting, brokers charge execution commissions and spreads on **trades of risky securities**, not on internal cash transfers. Charging fees on $`\text{TO}_{\text{total}} = \text{TO}_{\text{risky}} + \text{TO}_{\text{cash}}`$ double-penalizes macro exposure shifts. Under the audited canonical convention:
 $$\text{TC}_t = c \times \text{TO}_{\text{risky}, t}, \quad r_{\text{net}, t} = r_{\text{gross}, t} - \text{TC}_t, \quad U_{\text{net}, t} = r_{\text{net}, t} - \frac{\gamma}{2}\sigma_t^2$$
 
 Auditing the 69-week holdout period (Seed 42, $c = 10\text{ bps}$):
@@ -1464,7 +1464,7 @@ Strictly using the 104-week development dataset (zero lookahead or 2026 data con
 - **Dev $H=8$**: Net Sharpe $1.849$, Vol $6.80\%$, Traded TO $10.10\times$, TC Drag $101.0\text{ bps}$.
 - **Dev $H=13$**: Net Sharpe $1.709$, Vol $5.70\%$, Traded TO $6.37\times$, TC Drag $63.7\text{ bps}$.
 
-The development data unambiguously selects **$H^* = 4\text{ Weeks}$** as the optimal horizon, cutting traded turnover by **$74.3\%$** and capturing peak post-earnings drift without diluting into quarterly mean reversion.
+The development data unambiguously selects **$`H^* = 4\text{ Weeks}`$** as the optimal horizon, cutting traded turnover by **$74.3\%$** and capturing peak post-earnings drift without diluting into quarterly mean reversion.
 
 ---
 

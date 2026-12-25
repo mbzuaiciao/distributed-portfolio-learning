@@ -15,7 +15,7 @@ We benchmark three predictive signals:
 1. **Symmetric Epistemic Dispersion ($\sigma_{\text{epi}}$)**:
    Latent parameter variance derived from the Bayesian-LoRA Monte Carlo ensemble. Large $\sigma_{\text{epi}}$ indicates high disagreement among sampled models.
 2. **Directional Downside Target ($p_{\text{down}}$)**:
-   The model's posterior predictive probability of an earnings drop ($P(\text{label}=1)$). High $p_{\text{down}}$ explicitly indicates an expected negative return shock.
+   The model's posterior predictive probability of an earnings drop ($`P(\text{label}=1)`$). High $p_{\text{down}}$ explicitly indicates an expected negative return shock.
 3. **Historical Volatility ($\hat{\sigma}_{\text{hist}}$)**:
    Rolling 12-week sample standard deviation of market returns.
 

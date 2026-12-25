@@ -56,7 +56,7 @@ Consider a discrete-time investment setting where at each period $t$, a quantita
 
 Under standard single-horizon rebalancing ($H=1$), the manager constructs a base portfolio weight vector $w_t^{\text{base}} \in \Delta^{N-1}$ and rebalances the entire portfolio each period. The one-period rebalancing turnover is:
 $$\text{TO}_t^{H=1} = \frac{1}{2} \| w_t^{\text{base}} - w_{t-1}^{\text{base}} \|_1$$
-Under overlapping cohort stacking with horizon $H \in \{1, 2, \dots\}$, capital is partitioned equally across $H$ sub-portfolios. At period $t$, the cohort entered at $t-H$ is liquidated, and a new cohort with target weights $w_t^{\text{base}}$ is initiated. The aggregate portfolio weight vector $w_t^H$ is:
+Under overlapping cohort stacking with horizon $H \in \{1, 2, \dots\}$, capital is partitioned equally across $H$ sub-portfolios. At period $t$, the cohort entered at $t-H$ is liquidated, and a new cohort with target weights $`w_t^{\text{base}}`$ is initiated. The aggregate portfolio weight vector $w_t^H$ is:
 $$w_t^H = \frac{1}{H} \sum_{k=0}^{H-1} w_{t-k}^{\text{base}}$$
 Assuming stationary rebalancing dynamics, the turnover of the aggregate portfolio scales inversely with the horizon:
 $$\text{TO}_t^H = \frac{1}{2} \| w_t^H - w_{t-1}^H \|_1 = \frac{1}{2H} \| w_t^{\text{base}} - w_{t-H}^{\text{base}} \|_1 \approx \frac{\text{TO}_0}{H}$$
@@ -218,7 +218,7 @@ Across all 360,000 evaluations, the synthetic simulation confirmed all five prer
 | **H4** | Noise Regularization | $dH*/dsigma >= 0$ | **100.0%** | **CONFIRMED** |
 | **H5** | Risk Aversion Preference | $dH*/dgamma >= 0$ | **100.0%** | **CONFIRMED** |
 
-*Table 1: Phase 20 Primary Comparative Statics Confirmation. Consistency reflects the proportion of pairwise parameter transitions across 360,000 evaluations conforming to the theoretical prediction. Hypothesis H2 is evaluated on active signals ($\beta > 0$). All evaluations satisfy accounting closure to machine precision ($|\text{error}| \le 3.144 \times 10^{-17}$).*
+*Table 1: Phase 20 Primary Comparative Statics Confirmation. Consistency reflects the proportion of pairwise parameter transitions across 360,000 evaluations conforming to the theoretical prediction. Hypothesis H2 is evaluated on active signals ($\beta > 0$). All evaluations satisfy accounting closure to machine precision ($`|\text{error}| \le 3.144 \times 10^{-17}`$).*
 
 1. **Cost Monotonicity (H1, 100.0% consistency)**: Increasing transaction costs $c$ monotonically shifts the utility-maximizing horizon upward. In high-cost environments ($c \ge 25\text{ bps}$), longer horizons ($H=8, 13$) dominate across almost all signal regimes.
 2. **Persistence Monotonicity (H2, 90.0% consistency)**: Under active signals ($\beta > 0$), increasing signal persistence $\rho$ preserves alpha across older cohorts, shifting $H^*$ toward larger values.

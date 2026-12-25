@@ -84,7 +84,7 @@ Where:
   - Desks holding allocations higher than the consensus mean pay a price penalty to desks holding allocations below the mean.
 
 ### The Saddle-Point Property
-At an optimal solution $(x^*, \lambda^*, v^*)$, the Lagrangian satisfies the **min-max saddle point property**:
+At an optimal solution $`(x^*, \lambda^*, v^*)`$, the Lagrangian satisfies the **min-max saddle point property**:
 
 $$\max_{\lambda, v} \min_{x \ge 0} \quad \mathcal{L}(x, \lambda, v) = \mathcal{L}(x^*, \lambda^*, v^*)$$
 

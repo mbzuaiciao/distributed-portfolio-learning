@@ -87,7 +87,7 @@ The seed breakdown uncovers the core mechanism:
 
 ### Weight Space Analysis: Frobenius Distance & Cosine Similarity
 
-We evaluated the parameter alignment between the learned deterministic weight updates $\Delta \mathbf{W}_{\mathrm{det}} = \frac{\alpha}{r} \mathbf{B}_{\mathrm{det}} \mathbf{A}_{\mathrm{det}}$ and the Bayesian posterior mean updates $\Delta \mathbf{W}_{\mathrm{bayes}} = \frac{\alpha}{r} \boldsymbol{\mu}_B \boldsymbol{\mu}_A$ across all 24 LoRA modules ($12\text{ layers} \times 2\text{ projections}$).
+We evaluated the parameter alignment between the learned deterministic weight updates $`\Delta \mathbf{W}_{\mathrm{det}} = \frac{\alpha}{r} \mathbf{B}_{\mathrm{det}} \mathbf{A}_{\mathrm{det}}`$ and the Bayesian posterior mean updates $\Delta \mathbf{W}_{\mathrm{bayes}} = \frac{\alpha}{r} \boldsymbol{\mu}_B \boldsymbol{\mu}_A$ across all 24 LoRA modules ($12\text{ layers} \times 2\text{ projections}$).
 
 - **Mean Cosine Similarity**: $0.3494 \pm 0.0821$ (range: $[0.184, 0.595]$).
 - **Mean Relative Frobenius Distance**: $1.412 \pm 0.285$.

@@ -62,7 +62,7 @@ The latent state $h_t$ jointly governs:
 Realized next-period return $r_{t+1}$ is sampled from $\mathcal{N}(\mu_t^*, Q)$ strictly *after* $\hat{\mu}_t$, $\sigma_{\text{epi}, t}$, and portfolio weights $w_t$ have been committed.
 
 #### Calibration Regimes
-- **Informative (`well_calibrated`)**: $g(h_t) = h_t$, $\sigma_{\text{epi}, t} = h_t + \nu_t$ ($\nu_t \sim \mathcal{N}(0, 10^{-4})$). The model accurately diagnoses latent unreliability.
+- **Informative (`well_calibrated`)**: $g(h_t) = h_t$, $\sigma_{\text{epi}, t} = h_t + \nu_t$ ($`\nu_t \sim \mathcal{N}(0, 10^{-4})`$). The model accurately diagnoses latent unreliability.
 - **Weakly Informative (`weakly_calibrated`)**: $\sigma_{\text{epi}, t} = 0.35 h_t + 0.65 \nu_t$ with exponential noise.
 - **Random (`uninformative`)**: $\sigma_{\text{epi}, t} = \nu_t$ (independent white noise uncorrelated with $h_t$).
 - **Misleading (`miscalibrated`)**: $\sigma_{\text{epi}, t} = (\max h_t + \min h_t) - h_t + \nu_t$ (anti-correlated).
@@ -82,7 +82,7 @@ $$\rho_j = \frac{1}{1 + \lambda_u \sigma_{\text{epi}, j}}$$
 #### Mathematical Properties
 1. **Zero Uncertainty Identity**: $\sigma_{\text{epi}, j} = 0 \implies \rho_j = 1 \implies \tilde{\mu}_j = \hat{\mu}_j$.
 2. **Zero Aversion Identity**: $\lambda_u = 0 \implies \rho_j = 1 \implies \tilde{\mu}_j = \hat{\mu}_j$ (reproduces deterministic Markowitz).
-3. **Monotonicity**: As $\sigma_{\text{epi}, j} \to \infty$, $\rho_j \to 0$, and $\tilde{\mu}_j \to \mu_{\text{prior}, j}$ monotonically.
+3. **Monotonicity**: As $\sigma_{\text{epi}, j} \to \infty$, $\rho_j \to 0$, and $`\tilde{\mu}_j \to \mu_{\text{prior}, j}`$ monotonically.
 4. **Sign Consistency**: Both positive and negative forecasts shrink strictly toward $\mu_{\text{prior}}$:
    $$\text{sgn}(\tilde{\mu}_j) = \text{sgn}(\hat{\mu}_j), \quad |\tilde{\mu}_j| \le |\hat{\mu}_j|$$
 

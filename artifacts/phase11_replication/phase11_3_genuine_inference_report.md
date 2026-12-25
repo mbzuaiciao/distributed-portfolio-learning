@@ -81,7 +81,7 @@ Comparing genuine replicated model predictions against the archived historical b
 
 | Comparison Metric | Seed 42 | Seed 123 | Seed 777 | Mean |
 | :--- | :---: | :---: | :---: | :---: |
-| **Pearson $\rho(\bar{p}_{\text{old}}, \bar{p}_{\text{new}})$** | $+0.0071$ | $-0.0001$ | $+0.0418$ | $+0.0163$ |
+| **Pearson $`\rho(\bar{p}_{\text{old}}, \bar{p}_{\text{new}})`$** | $+0.0071$ | $-0.0001$ | $+0.0418$ | $+0.0163$ |
 | **Spearman $\rho(\sigma_{\text{old}}^2, \sigma_{\text{new}}^2)$** | $+0.0183$ | $-0.0139$ | $+0.0170$ | $+0.0071$ |
 | **Uncertainty Quintile Agreement** | $20.08\%$ | $19.33\%$ | $19.33\%$ | $19.58\%$ |
 | **Defensive Regime Agreement** | $49.28\%$ | $62.32\%$ | $66.67\%$ | $59.42\%$ |

@@ -200,7 +200,7 @@ $$F_{\text{lifted}}(x) = w^T Q w - \mu^T w + c \equiv J(w)$$
 1. **Mathematical Inequality**: Under our reconstruction of the paper's equations, $Q_{\text{eff}} \neq Q$, $\mu_{\text{eff}} \neq \mu$, and $c_{\text{eff}} \neq c$. The Frobenius norm difference $\|Q_{\text{eff}} - Q\|_F / \|Q\|_F$ is over 86%.
 2. **Distinct Optimization Landscapes**: The paper-style distributed problem is a **genuinely different quadratic optimization problem**, not a lifted reparameterization of Markowitz.
 3. **Apples-to-Oranges Comparison**: The reported drop in objective value ($0.8573$ vs $2.8408$) is primarily an algebraic artifact of:
-   - dividing quadratic variance by degrees ($1 / (K d_j)$),
+   - dividing quadratic variance by degrees ($`1 / (K d_j)`$),
    - omitting cross-subportfolio covariance terms, and
    - reducing effective constant costs from $1.0$ to $0.667$.
 4. **Market Performance**: When measured by the true external market risk-return metric $w^T Q w - \mu^T w$, the centralized Markowitz solution achieves the minimal risk ($1.8408$), while the distributed solutions have slightly higher risk ($1.9239$ and $1.8688$).

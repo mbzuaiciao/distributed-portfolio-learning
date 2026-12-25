@@ -13,7 +13,7 @@ Consider two investment assets:
 - **Asset A**: Large positive forecast $\hat{\mu}_A = +8\%$, with epistemic uncertainty $\sigma_{\text{epi}, A} = 4\%$.
 - **Asset B**: Small positive forecast $\hat{\mu}_B = +1\%$, with the exact same uncertainty $\sigma_{\text{epi}, B} = 4\%$.
 
-Under symmetric confidence shrinkage ($\tilde{\mu} = \hat{\mu} / (1 + \lambda \sigma)$) or covariance inflation ($Q + \lambda \sigma^2$), both assets receive the **exact same penalty** ($\sigma_{\text{epi}} = 4\%$).
+Under symmetric confidence shrinkage ($`\tilde{\mu} = \hat{\mu} / (1 + \lambda \sigma)`$) or covariance inflation ($Q + \lambda \sigma^2$), both assets receive the **exact same penalty** ($\sigma_{\text{epi}} = 4\%$).
 
 Yet from an economic perspective:
 - Asset A is $2.0$ standard deviations above zero: the probability of a negative outcome is small ($\Phi(-2.0) \approx 2.3\%$).
@@ -34,7 +34,7 @@ $$p_{\text{down}, j} = \Phi\left(\frac{r_{\text{hurdle}} - \hat{\mu}_j}{\sigma_{
 ### Boundary Conditions
 - If $\sigma_{\text{epi}, j} \to 0$ and $\hat{\mu}_j > r_{\text{hurdle}}$: $p_{\text{down}, j} \to 0.0$ (certain gain).
 - If $\sigma_{\text{epi}, j} \to 0$ and $\hat{\mu}_j < r_{\text{hurdle}}$: $p_{\text{down}, j} \to 1.0$ (certain loss).
-- If $\hat{\mu}_j = r_{\text{hurdle}}$: $p_{\text{down}, j} = 0.5$ (neutral coin-flip).
+- If $`\hat{\mu}_j = r_{\text{hurdle}}`$: $p_{\text{down}, j} = 0.5$ (neutral coin-flip).
 
 ---
 

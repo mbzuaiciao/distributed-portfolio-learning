@@ -73,7 +73,7 @@ Notice that $M_5$ holds almost identical exposure in both the worst weeks ($28.8
 We evaluate the experimental results against the predefined Decision Tree:
 
 - **Outcome A (Pure Epistemic Dominance)**: $M_5$ significantly outperforms $M_6$ and $M_0$ across Sharpe, drawdown, and utility with non-zero CI on Sharpe. *(Rejected: $\Delta \text{Sharpe}$ 95% CI spans zero).*
-- **Outcome B (Complementary Value)**: $M_7$ strictly outperforms both $M_5$ and $M_6$. *(Rejected: $M_7$ performance is virtually identical to $M_5$ because $s_{\text{epi}} \approx 0.30 \le s_{\text{vol}} \approx 0.58$).*
+- **Outcome B (Complementary Value)**: $M_7$ strictly outperforms both $M_5$ and $M_6$. *(Rejected: $M_7$ performance is virtually identical to $M_5$ because $`s_{\text{epi}} \approx 0.30 \le s_{\text{vol}} \approx 0.58`$).*
 - **Outcome C (Risk-Targeting Equivalence / Proxy)**: Epistemic scaling matches volatility targeting because $u_t$ is collinear with $\sigma_{\text{hist}}$. *(Rejected: $\rho(u_t, \sigma_{\text{hist}}) < 0.28$, and $M_5$ achieves higher Sharpe $1.61$ vs $M_6$'s $1.44$).*
 - **Outcome D (Structural De-risking without True Timing)**: Epistemic scaling reduces volatility and drawdown, producing positive net utility gains due to risk aversion, but does not achieve statistically significant Sharpe expansion over $M_0$ because it scales down upside and downside equally.
 - **Outcome E (Epistemic Failure)**: Exposure scaling hurts performance. *(Rejected: $M_5$ achieves higher Sharpe, Sortino, Calmar, and Utility).*

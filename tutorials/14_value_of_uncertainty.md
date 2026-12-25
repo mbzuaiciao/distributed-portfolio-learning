@@ -70,7 +70,7 @@ $$\tilde{\mu}_{t, j} = \frac{\hat{\mu}_{t, j}}{1 + \lambda_u u_{t, j}}$$
 
 where $\lambda_u \ge 0$ is the uncertainty aversion parameter.
 
-- When asset $j$ has zero uncertainty ($u_{t, j} \to 0$), $\tilde{\mu}_{t, j} \to \hat{\mu}_{t, j}$.
+- When asset $j$ has zero uncertainty ($u_{t, j} \to 0$), $`\tilde{\mu}_{t, j} \to \hat{\mu}_{t, j}`$.
 - When asset $j$ has severe uncertainty ($u_{t, j} \gg 0$), $\tilde{\mu}_{t, j}$ is shrunk toward zero, preventing the optimizer from concentrating capital in spurious high-return forecasts.
 
 Equivalently, this is dual to diagonal risk augmentation:

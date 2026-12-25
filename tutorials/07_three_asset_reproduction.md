@@ -124,7 +124,7 @@ $$0.33 \times (1.28127 + 0.72814 + 0.56273) = 0.8488$$
 
 ### Structure & Parameters
 In this formulation, the authors test an exhaustive power-set decomposition:
-- $x_0 = \{1, 2, 3\}$ (diagonal covariance $Q_0 = \operatorname{diag}(Q)$, representing isolated assets)
+- $x_0 = \{1, 2, 3\}$ (diagonal covariance $Q_0 = \mathop{\mathrm{diag}}\nolimits(Q)$, representing isolated assets)
 - $x_1 = \{1, 2, 3\}$ (full covariance $Q$)
 - $x_2 = \{1, 2\}$
 - $x_3 = \{1, 3\}$

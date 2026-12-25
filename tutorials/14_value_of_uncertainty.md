@@ -4,7 +4,7 @@ In quantitative finance and machine learning, a recurring thesis is that modern 
 
 However, standard mean-variance optimization treats point forecasts $\hat{\mu}$ as ground truth, leading to Michaud's well-known **"error maximization"** problem: the optimizer aggressively overweights assets whose expected returns happen to be overestimated.
 
-Does epistemic predictive uncertainty $u_t = \operatorname{Var}(\mu_t \mid \mathcal{D})$ add genuine economic value when the point forecast $\hat{\mu}_t$ is held **strictly identical**?
+Does epistemic predictive uncertainty $u_t = \mathop{\mathrm{Var}}\nolimits(\mu_t \mid \mathcal{D})$ add genuine economic value when the point forecast $\hat{\mu}_t$ is held **strictly identical**?
 
 In this tutorial, we present the methodology, mathematics, code, and empirical results of a 30-seed controlled backtest across 5 information calibration regimes.
 
@@ -27,7 +27,7 @@ $$\max_w \quad \hat{\mu}^T w - \frac{\gamma}{2} w^T Q w$$
 The gradient $\nabla_w J = \hat{\mu} - \gamma Q w$ dictates that assets with large positive $\hat{\mu}_j$ receive the largest weights. If asset $j$ has a large error $\epsilon_j > 0$, the optimizer mistakes estimation error for economic alpha.
 
 A Bayesian model provides not just $\hat{\mu}_j = \mathbb{E}[\mu_j \mid \mathcal{D}]$ but also an epistemic uncertainty measure:
-$$u_j = \operatorname{Var}(\mu_j \mid \mathcal{D})$$
+$$u_j = \mathop{\mathrm{Var}}\nolimits(\mu_j \mid \mathcal{D})$$
 
 **The Crucial Question**: If we provide an uncertainty-aware policy with the **exact same** point forecast $\hat{\mu}_t$ as the deterministic policy, can incorporating $u_t$ prevent error maximization and improve out-of-sample realized utility?
 
@@ -49,7 +49,7 @@ We test 5 distinct regimes to determine the boundary conditions under which unce
 1. **Well-Calibrated**: Epistemic uncertainty is strongly positively correlated with absolute forecast error:
    $$u_{t, j} \propto |\hat{\mu}_{t, j} - \mu_{t, j}^*| + \eta_t$$
 2. **Weakly-Calibrated**: Uncertainty has a weak, noisy correlation with true error (signal-to-noise ratio $\approx 0.5$).
-3. **Uninformative**: Uncertainty is independent white noise uncorrelated with error ($u_{t, j} \sim \operatorname{Uniform}$).
+3. **Uninformative**: Uncertainty is independent white noise uncorrelated with error ($u_{t, j} \sim \mathop{\mathrm{Uniform}}\nolimits$).
 4. **Miscalibrated**: Uncertainty is negatively correlated with true error (the model is highly confident when its errors are largest).
 5. **Regime Shift**: The market experiences structural breaks at unpredictable times, causing sudden volatility spikes and forecast error surges.
 
@@ -74,7 +74,7 @@ where $\lambda_u \ge 0$ is the uncertainty aversion parameter.
 - When asset $j$ has severe uncertainty ($u_{t, j} \gg 0$), $\tilde{\mu}_{t, j}$ is shrunk toward zero, preventing the optimizer from concentrating capital in spurious high-return forecasts.
 
 Equivalently, this is dual to diagonal risk augmentation:
-$$\min_w \quad w^T \left( Q + \lambda_u \operatorname{diag}(u_t) \right) w - \hat{\mu}_t^T w \quad \text{s.t.} \quad \mathbf{1}^T w = 1, \quad w \ge 0$$
+$$\min_w \quad w^T \left( Q + \lambda_u \mathop{\mathrm{diag}}\nolimits(u_t) \right) w - \hat{\mu}_t^T w \quad \text{s.t.} \quad \mathbf{1}^T w = 1, \quad w \ge 0$$
 
 ### 4.2 Economic Regret vs Omniscient Oracle
 At each step $t$, the omniscient oracle constructs the optimal benchmark weight:
@@ -195,4 +195,4 @@ Under both **Well-Calibrated** and **Regime Shift** conditions, the uncertainty-
 ### 9.3 Practical Takeaways for Quantitative Portfolio Managers
 - **Uncertainty is Not Alpha**: Incorporating epistemic predictive uncertainty does not create new returns; it acts as an **adaptive Bayesian regularizer** against error maximization.
 - **Calibration is a Mandatory Prerequisite**: Deploying uncertainty-aware allocation without first proving out-of-sample calibration ($u_t \propto \text{Error}_t$) is actively harmful to portfolio performance.
-- **Seamless Integration with Decentralization**: Because the shrinkage $\tilde{\mu}_{t, j} = \hat{\mu}_{t, j} / (1 + \lambda_u u_{t, j})$ or risk augmentation $\tilde{Q}_i = Q_i + \lambda_u \operatorname{diag}(u_i)$ modifies local desk parameters prior to hypergraph consensus, this mechanism integrates natively into the paper's continuous-time primal-dual dynamics with zero communication overhead.
+- **Seamless Integration with Decentralization**: Because the shrinkage $\tilde{\mu}_{t, j} = \hat{\mu}_{t, j} / (1 + \lambda_u u_{t, j})$ or risk augmentation $\tilde{Q}_i = Q_i + \lambda_u \mathop{\mathrm{diag}}\nolimits(u_i)$ modifies local desk parameters prior to hypergraph consensus, this mechanism integrates natively into the paper's continuous-time primal-dual dynamics with zero communication overhead.

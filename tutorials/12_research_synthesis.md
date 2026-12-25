@@ -59,10 +59,10 @@ Our controlled experiments in Tutorial 09 conclusively prove that it is **a cons
 3. **True Performance on Market Covariance**: When the resulting distributed asset allocation $z^* = (0.4545, 0.2272, 0.3173)$ is evaluated on the true market covariance $Q$, its actual objective is **2.9197**, which is slightly worse than the centralized minimum of **2.8408**.
 
 ### Question 5: Where can predictive uncertainty enter economically?
-Tutorial 11 formulates candidate mappings through which Bayesian predictive distributions $p(\mu \mid \mathcal{D}) \sim (\mathbb{E}[\mu], \operatorname{Var}(\mu))$ from Bayesian LoRA or neural ensembles could enter at three distinct levels:
-1. **Asset Level (Return Shrinkage)**: $\tilde{\mu}_j = \frac{\mu_j}{1 + \kappa \operatorname{Var}(\mu_j)}$, penalizing assets with high epistemic uncertainty.
-2. **Strategy Level (Risk Augmentation)**: $\tilde{Q}_i = Q_i + \gamma \operatorname{diag}(\operatorname{Var}(\mu_i))$, treating parameter uncertainty as unhedged variance.
-3. **Firm Level (Mandate Re-weighting)**: $\tilde{a}_i \propto \frac{a_i}{1 + \beta \operatorname{Tr}(\operatorname{Var}(\mu_i))}$, shifting capital toward allocators with higher confidence.
+Tutorial 11 formulates candidate mappings through which Bayesian predictive distributions $p(\mu \mid \mathcal{D}) \sim (\mathbb{E}[\mu], \mathop{\mathrm{Var}}\nolimits(\mu))$ from Bayesian LoRA or neural ensembles could enter at three distinct levels:
+1. **Asset Level (Return Shrinkage)**: $\tilde{\mu}_j = \frac{\mu_j}{1 + \kappa \mathop{\mathrm{Var}}\nolimits(\mu_j)}$, penalizing assets with high epistemic uncertainty.
+2. **Strategy Level (Risk Augmentation)**: $\tilde{Q}_i = Q_i + \gamma \mathop{\mathrm{diag}}\nolimits(\mathop{\mathrm{Var}}\nolimits(\mu_i))$, treating parameter uncertainty as unhedged variance.
+3. **Firm Level (Mandate Re-weighting)**: $\tilde{a}_i \propto \frac{a_i}{1 + \beta \mathop{\mathrm{Tr}}\nolimits(\mathop{\mathrm{Var}}\nolimits(\mu_i))}$, shifting capital toward allocators with higher confidence.
 
 ### Question 6: What does the complete research trajectory establish?
 The original proposal was an out-of-sample rolling dynamic allocation study with Bayesian LoRA feeding a hypergraph solver. That proposal was historical and thoroughly investigated through subsequent phases:

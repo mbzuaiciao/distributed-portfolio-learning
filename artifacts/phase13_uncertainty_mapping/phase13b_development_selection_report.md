@@ -34,10 +34,10 @@ Phase 13B establishes the frozen parameter values for three distinct asset-level
 ## 2. Mathematical Mapping Formulations & Candidate Grids
 
 For each earnings announcement $i$ in weekly cohort $t$, epistemic standard deviation is defined as:
-$$\sigma_{\text{epi}, i} = \sqrt{\operatorname{Var}_{\text{MC}}(p_i)}$$
+$$\sigma_{\text{epi}, i} = \sqrt{\mathop{\mathrm{Var}}\nolimits_{\text{MC}}(p_i)}$$
 
 The cohort-standardized relative epistemic uncertainty $z_i$ is computed via robust MAD scaling:
-$$z_i = \frac{\sigma_{\text{epi}, i} - \operatorname{median}(\sigma_{\text{epi}})}{\max(1.4826 \cdot \operatorname{MAD}(\sigma_{\text{epi}}), 10^{-6})}, \quad z_{\text{pos}, i} = \max(z_i, 0)$$
+$$z_i = \frac{\sigma_{\text{epi}, i} - \mathop{\mathrm{median}}\nolimits(\sigma_{\text{epi}})}{\max(1.4826 \cdot \mathop{\mathrm{MAD}}\nolimits(\sigma_{\text{epi}}), 10^{-6})}, \quad z_{\text{pos}, i} = \max(z_i, 0)$$
 
 ### Candidate Mapping Definitions
 1. **M14 — Signal Shrinkage:**  
@@ -46,11 +46,11 @@ $$z_i = \frac{\sigma_{\text{epi}, i} - \operatorname{median}(\sigma_{\text{epi}}
    Candidate grid: $\lambda \in \{0.25, 0.50, 1.00, 2.00\}$.
 2. **M15 — Selective Abstention:**  
    Ranks assets within the cohort by $\sigma_{\text{epi}, i}$ descending and zeros out forecast alpha for the top fraction $f$:
-   $$\mu_{\text{adj}, i} = 0 \quad \forall i \in \operatorname{TopFraction}(f)$$
+   $$\mu_{\text{adj}, i} = 0 \quad \forall i \in \mathop{\mathrm{TopFraction}}\nolimits(f)$$
    Candidate grid: $f \in \{0.10, 0.20, 0.30\}$.
 3. **M16 — Asset-Level Risk Inflation:**  
    Inflates asset diagonal variance in the covariance matrix $Q$ without altering off-diagonal covariances:
-   $$Q_{\text{adj}} = Q + \lambda_u \operatorname{diag}(z_{\text{pos}})$$
+   $$Q_{\text{adj}} = Q + \lambda_u \mathop{\mathrm{diag}}\nolimits(z_{\text{pos}})$$
    Candidate grid: $\lambda_u \in \{0.10, 0.25, 0.50, 1.00\}$.
 
 ### Reference Benchmarks

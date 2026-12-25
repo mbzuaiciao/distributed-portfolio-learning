@@ -7,9 +7,9 @@ We evaluated five policies across **three random initializations** (`Seed 42`, `
 
 - **M0 — Deterministic**: Baseline using point forecast $\hat{\mu}$ and market covariance $Q$.
 - **M1 — Symmetric Shrinkage**: Phase 3 benchmark $\tilde{\mu} = \rho(\sigma_{\text{epi}}) \hat{\mu}$.
-- **M2 — Covariance Inflation**: Directional alpha intact, $Q_{\text{robust}} = Q + \lambda_{\text{cov}}^* \operatorname{diag}(\sigma_{\text{epi}}^2)$.
+- **M2 — Covariance Inflation**: Directional alpha intact, $Q_{\text{robust}} = Q + \lambda_{\text{cov}}^* \mathop{\mathrm{diag}}\nolimits(\sigma_{\text{epi}}^2)$.
 - **M3 — Downside-Adjusted Alpha**: $\tilde{\mu} = \hat{\mu} \cdot \max(0, 1 - \lambda_{\text{down}}^* p_{\text{down}})$.
-- **M4 — Downside Covariance Inflation**: $Q_{\text{down}} = Q + \lambda_{\text{down}}^* \operatorname{diag}(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$.
+- **M4 — Downside Covariance Inflation**: $Q_{\text{down}} = Q + \lambda_{\text{down}}^* \mathop{\mathrm{diag}}\nolimits(p_{\text{down}} \cdot \sigma_{\text{epi}}^2)$.
 
 All hyperparameters were tuned strictly on 2022–2023 development data and frozen prior to holdout evaluation.
 

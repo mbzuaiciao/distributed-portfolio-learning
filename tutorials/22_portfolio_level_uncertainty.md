@@ -20,14 +20,14 @@ We consider five candidate scalar aggregation operators:
 1. **Unweighted Mean**:
    $$u_t^{\text{mean}} = \frac{1}{m} \sum_{j=1}^m \sigma_{\text{epi}, j, t}$$
 2. **Median**:
-   $$u_t^{\text{median}} = \operatorname{median}\left(\{\sigma_{\text{epi}, j, t}\}_{j=1}^m\right)$$
+   $$u_t^{\text{median}} = \mathop{\mathrm{median}}\nolimits\left(\{\sigma_{\text{epi}, j, t}\}_{j=1}^m\right)$$
 3. **Portfolio-Weighted Uncertainty**:
    $$u_t^{\text{weighted}} = \sum_{j=1}^m w_{\text{base}, j, t} \, \sigma_{\text{epi}, j, t}$$
    where $w_{\text{base}, t}$ is the normalized baseline risky portfolio weight vector.
 4. **Maximum Uncertainty**:
    $$u_t^{\text{max}} = \max_{j} \sigma_{\text{epi}, j, t}$$
 5. **75th Percentile ($q_{75}$)**:
-   $$u_t^{q75} = \operatorname{percentile}_{75}\left(\{\sigma_{\text{epi}, j, t}\}_{j=1}^m\right)$$
+   $$u_t^{q75} = \mathop{\mathrm{percentile}}\nolimits_{75}\left(\{\sigma_{\text{epi}, j, t}\}_{j=1}^m\right)$$
 
 ### Development Set Tuning (2022–2023)
 On the 99-week development dataset, tuning over $\lambda_{\text{epi}} \in [0, 300]$ revealed that the **75th percentile ($q_{75}$)** achieved the highest out-of-sample utility ($+0.000919$ weekly net utility). This metric captures aggregate model stress without being overly distorted by a single extreme outlier asset.

@@ -96,7 +96,7 @@ We can write $F(x)$ compactly using block-diagonal matrices:
 $$F(x) = x^T H x - g^T x + C$$
 
 Where:
-- $H = \operatorname{blkdiag}(a_1 Q_1, a_2 Q_2, a_3 Q_3) \in \mathbb{R}^{7 \times 7}$
+- $H = \mathop{\mathrm{blkdiag}}\nolimits(a_1 Q_1, a_2 Q_2, a_3 Q_3) \in \mathbb{R}^{7 \times 7}$
 - $g = (a_1 \mu_1^T, a_2 \mu_2^T, a_3 \mu_3^T)^T \in \mathbb{R}^7$
 - $C = \sum_{i=1}^3 a_i c_i = 0.33(1.0 + 0.6 + 0.4) = 0.66$
 

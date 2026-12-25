@@ -14,7 +14,7 @@ To extract true dynamic timing, we must normalize uncertainty relative to traili
 ## 1. Why Absolute Uncertainty Induces Structural De-risking
 
 Let $\sigma_{\text{epi}, j, t}$ be the epistemic standard deviation produced by a Bayesian-LoRA Monte Carlo ensemble. The cross-sectional 75th percentile aggregate is:
-$$u_t = \operatorname{percentile}_{75}\left(\{\sigma_{\text{epi}, j, t}\}_{j=1}^m\right)$$
+$$u_t = \mathop{\mathrm{percentile}}\nolimits_{75}\left(\{\sigma_{\text{epi}, j, t}\}_{j=1}^m\right)$$
 
 In financial time series, neural network models maintain a persistent baseline uncertainty due to parameter uncertainty and latent market noise. Under the absolute rational shrinkage rule:
 $$s_{\text{epi}, t} = \frac{1}{1 + \lambda_{\text{epi}} u_t}$$
@@ -35,11 +35,11 @@ Where:
 
 ### Candidate 2: Robust Rolling Median Absolute Deviation (MAD) Z-Score
 Outlier spikes in uncertainty can distort standard deviation. The robust z-score normalizes by the trailing median and scaled MAD:
-$$z_{\text{epi, robust}, t} = \frac{u_t - \operatorname{median}_{t-1, W}(u)}{1.4826 \cdot \operatorname{MAD}_{t-1, W}(u)}$$
-Where $\operatorname{MAD}_{t-1, W}(u) = \operatorname{median}_{t-1, W}\left(|u - \operatorname{median}_{t-1, W}(u)|\right)$.
+$$z_{\text{epi, robust}, t} = \frac{u_t - \mathop{\mathrm{median}}\nolimits_{t-1, W}(u)}{1.4826 \cdot \mathop{\mathrm{MAD}}\nolimits_{t-1, W}(u)}$$
+Where $\mathop{\mathrm{MAD}}\nolimits_{t-1, W}(u) = \mathop{\mathrm{median}}\nolimits_{t-1, W}\left(|u - \mathop{\mathrm{median}}\nolimits_{t-1, W}(u)|\right)$.
 
 ### Candidate 3: Ratio to Trailing Baseline
-$$u_{\text{rel}, t} = \frac{u_t}{\operatorname{median}_{t-1, W}(u)}$$
+$$u_{\text{rel}, t} = \frac{u_t}{\mathop{\mathrm{median}}\nolimits_{t-1, W}(u)}$$
 
 ### Candidate 4: Trailing Percentile Rank
 $$u_{\text{rank}, t} = \frac{1}{W} \sum_{k=1}^W \mathbf{1}_{\{u_t \ge u_{t-k}\}} \in [0, 1]$$

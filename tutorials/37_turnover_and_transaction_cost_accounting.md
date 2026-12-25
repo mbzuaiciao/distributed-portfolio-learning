@@ -50,7 +50,7 @@ $$\text{TC}_t = c \times \text{TO}_{\text{risky}, t}$$
 where $c$ is the proportional cost rate (e.g., $10\text{ bps} = 0.0010$).
 
 > [!WARNING]
-> If transaction fees are applied to $\text{TO}_{\text{total}} = \text{TO}_{\text{risky}} + \text{TO}_{\text{cash}}$, macro exposure adjustments are penalized twice: once on the stock leg and once on the cash leg. For pure exposure shifts where base weights are constant, $\text{TO}_{\text{total}} = 2 \times |\Delta s|$, which would double the effective transaction fee from $10$ bps to $20$ bps!
+> If transaction fees are applied to $`\text{TO}_{\text{total}} = \text{TO}_{\text{risky}} + \text{TO}_{\text{cash}}`$, macro exposure adjustments are penalized twice: once on the stock leg and once on the cash leg. For pure exposure shifts where base weights are constant, $\text{TO}_{\text{total}} = 2 \times |\Delta s|$, which would double the effective transaction fee from $10$ bps to $20$ bps!
 
 ---
 

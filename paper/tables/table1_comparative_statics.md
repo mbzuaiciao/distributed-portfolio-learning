@@ -8,4 +8,4 @@
 | **H4** | Noise Regularization | $dH*/dsigma >= 0$ | **100.0%** | **CONFIRMED** |
 | **H5** | Risk Aversion Preference | $dH*/dgamma >= 0$ | **100.0%** | **CONFIRMED** |
 
-*Note: Consistency reflects the percentage of slice transitions across the 360,000 factorial evaluations that satisfy the predicted monotonic comparative static. H2 is evaluated over active signals ($\beta > 0$). Machine-precision accounting closure ($|\text{error}| \le 3.144\times 10^{-17}$) holds across all evaluations.*
+*Note: Consistency reflects the percentage of slice transitions across the 360,000 factorial evaluations that satisfy the predicted monotonic comparative static. H2 is evaluated over active signals ($\beta > 0$). Machine-precision accounting closure ($`|\text{error}| \le 3.144\times 10^{-17}`$) holds across all evaluations.*

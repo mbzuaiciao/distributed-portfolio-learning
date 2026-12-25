@@ -38,9 +38,9 @@ The table below contrasts the macroeconomic and portfolio state across all evalu
 | **Median Weekly $\Delta U_{M16}$** | $-0.000002$ | $0.000000$ | **$-0.000060$** | **$-0.000001$** | **$0.000000$** |
 | **Positive Weeks %** | 41.3% | 47.6% | **40.7%** | **47.6%** | **42.0%** |
 | **Mean Uncertainty Level ($\bar{\sigma}_{\text{epi}}$)** | 0.016395 | 0.018115 | **0.014134** | **0.021037** | **0.013384** |
-| **Uncertainty Dispersion ($\text{std}(\sigma_{\text{epi}})$)** | 0.011997 | 0.013416 | **0.010948** | **0.014772** | **0.010190** |
+| **Uncertainty Dispersion ($`\text{std}(\sigma_{\text{epi}})`$)** | 0.011997 | 0.013416 | **0.010948** | **0.014772** | **0.010190** |
 | **Uncertainty Coeff of Variation (CV)** | 0.5386 | 0.5748 | **0.5582** | **0.5561** | **0.5622** |
-| **Forecast Prob Dispersion ($\text{std}(p)$)** | 0.0270 | 0.0280 | **0.0225** | **0.0296** | **0.0222** |
+| **Forecast Prob Dispersion ($`\text{std}(p)`$)** | 0.0270 | 0.0280 | **0.0225** | **0.0296** | **0.0222** |
 | **Covariance Effective Rank** | 17.12 | 17.29 | **16.95** | **17.24** | **18.00** |
 | **Covariance Condition Number** | 6.97 | 7.07 | **6.93** | **7.02** | **7.26** |
 | **$M0$ Herfindahl Concentration ($HHI$)**| 0.2851 | 0.2628 | **0.2793** | **0.2567** | **0.2262** |

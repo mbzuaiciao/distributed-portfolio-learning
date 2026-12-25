@@ -17,7 +17,7 @@ Phase 13C executes the out-of-sample adjudication of asset-level Bayesian uncert
 ### Preregistered Mapping Parameters (Frozen in Phase 13B, No Retuning)
 - **$M0$**: Unadjusted Baseline Markowitz portfolio ($H=4$ weeks, $\gamma=1.0$, cash return $=0.0$).
 - **$M13$**: Macro Hysteresis Timing ($\tau_{\text{enter}}=1.2, \tau_{\text{exit}}=0.2, s_{\text{normal}}=0.85, s_{\text{reduced}}=0.45$).
-- **$M14$**: Asset-Level Signal Shrinkage ($\lambda = 0.25$, $\mu_{i}^{\text{adj}} = \mu_i / (1 + \lambda z_i^+)$).
+- **$M14$**: Asset-Level Signal Shrinkage ($\lambda = 0.25$, $`\mu_{i}^{\text{adj}} = \mu_i / (1 + \lambda z_i^+)`$).
 - **$M15$**: Selective Abstention Comparator ($f = 0.30$, top $30\%$ highest epistemic uncertainty assets excluded).
 - **$M16$**: Asset-Level Risk Inflation ($\lambda_u = 0.10$, $Q_{ii}^{\text{adj}} = Q_{ii} + \lambda_u z_i^+$).
 

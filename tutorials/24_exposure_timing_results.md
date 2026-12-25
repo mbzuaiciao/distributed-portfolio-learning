@@ -29,7 +29,7 @@ We evaluated four strategies across three random seeds (`42`, `123`, `777`) on t
 
 To account for serial correlation and regime clustering, we conducted paired circular block bootstrap evaluations ($B = 4$ weeks, 1,000 resamples) measuring $\Delta \text{Sharpe} = \text{Sharpe}_{\text{policy}} - \text{Sharpe}_{M_0}$ and $\Delta \text{Utility} = U_{\text{policy}} - U_{M_0}$:
 
-| Seed | Policy | $\Delta \text{Sharpe}$ Point | 95% Bootstrap CI | $\Delta \text{Utility}$ Point | 95% Bootstrap CI | $p$-value ($U$) |
+| Seed | Policy | $`\Delta \text{Sharpe}`$ Point | 95% Bootstrap CI | $\Delta \text{Utility}$ Point | 95% Bootstrap CI | $p$-value ($U$) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **42** | $M_5$ (Epistemic) | $+0.0639$ | $[-0.1497, +0.2912]$ | $+0.008554$ | $[+0.000832, +0.015472]$ | $\mathbf{0.036}$ |
 | | $M_6$ (Vol Target) | $-0.1742$ | $[-0.4526, +0.1471]$ | $+0.006186$ | $[+0.002553, +0.009637]$ | $\mathbf{0.006}$ |
@@ -43,7 +43,7 @@ To account for serial correlation and regime clustering, we conducted paired cir
 
 ### Interpretation of Statistical Results:
 1. **Utility Improvement**: In Seeds 42 and 123, $M_5$ achieves a statistically significant improvement in mean net utility ($p = 0.036$ and $p = 0.014$). In Seed 777, it is marginally significant ($p = 0.066$).
-2. **Sharpe Ratio CI Spans Zero**: While the point estimate for $\Delta \text{Sharpe}$ is positive across all three seeds ($+0.064$ to $+0.152$), the 95% bootstrap confidence intervals for $\Delta \text{Sharpe}$ span zero in every seed (e.g. $[-0.15, +0.29]$).
+2. **Sharpe Ratio CI Spans Zero**: While the point estimate for $`\Delta \text{Sharpe}`$ is positive across all three seeds ($+0.064$ to $+0.152$), the 95% bootstrap confidence intervals for $`\Delta \text{Sharpe}`$ span zero in every seed (e.g. $[-0.15, +0.29]$).
 3. **Volatility Reduction vs Absolute Return**: $M_5$ slashes maximum drawdown by $70\%$ (from $-15.1\%$ down to $-4.5\%$) and reduces annualized volatility from $29.1\%$ to $8.7\%$, but it sacrifices annualized nominal return ($14.1\%$ vs $43.8\%$).
 
 ---
@@ -72,9 +72,9 @@ Notice that $M_5$ holds almost identical exposure in both the worst weeks ($28.8
 
 We evaluate the experimental results against the predefined Decision Tree:
 
-- **Outcome A (Pure Epistemic Dominance)**: $M_5$ significantly outperforms $M_6$ and $M_0$ across Sharpe, drawdown, and utility with non-zero CI on Sharpe. *(Rejected: $\Delta \text{Sharpe}$ 95% CI spans zero).*
-- **Outcome B (Complementary Value)**: $M_7$ strictly outperforms both $M_5$ and $M_6$. *(Rejected: $M_7$ performance is virtually identical to $M_5$ because $s_{\text{epi}} \approx 0.30 \le s_{\text{vol}} \approx 0.58$).*
-- **Outcome C (Risk-Targeting Equivalence / Proxy)**: Epistemic scaling matches volatility targeting because $u_t$ is collinear with $\sigma_{\text{hist}}$. *(Rejected: $\rho(u_t, \sigma_{\text{hist}}) < 0.28$, and $M_5$ achieves higher Sharpe $1.61$ vs $M_6$'s $1.44$).*
+- **Outcome A (Pure Epistemic Dominance)**: $M_5$ significantly outperforms $M_6$ and $M_0$ across Sharpe, drawdown, and utility with non-zero CI on Sharpe. *(Rejected: $`\Delta \text{Sharpe}`$ 95% CI spans zero).*
+- **Outcome B (Complementary Value)**: $M_7$ strictly outperforms both $M_5$ and $M_6$. *(Rejected: $M_7$ performance is virtually identical to $M_5$ because $`s_{\text{epi}} \approx 0.30 \le s_{\text{vol}} \approx 0.58`$).*
+- **Outcome C (Risk-Targeting Equivalence / Proxy)**: Epistemic scaling matches volatility targeting because $u_t$ is collinear with $\sigma_{\text{hist}}$. *(Rejected: $`\rho(u_t, \sigma_{\text{hist}}) < 0.28`$, and $M_5$ achieves higher Sharpe $1.61$ vs $M_6$'s $1.44$).*
 - **Outcome D (Structural De-risking without True Timing)**: Epistemic scaling reduces volatility and drawdown, producing positive net utility gains due to risk aversion, but does not achieve statistically significant Sharpe expansion over $M_0$ because it scales down upside and downside equally.
 - **Outcome E (Epistemic Failure)**: Exposure scaling hurts performance. *(Rejected: $M_5$ achieves higher Sharpe, Sortino, Calmar, and Utility).*
 

@@ -36,7 +36,7 @@ Test:                                                                           
 
 ### Strict Non-Anticipation Rules
 1. **Zero Future Information in Tuning**:
-   For Fold $k$, hyperparameters $(W^*, \lambda^*)$ are selected from the grid $W \in [8, 13]$ and $\lambda_{\text{rel}} \in [0.15, 0.20, 0.25]$ strictly to maximize Sharpe ratio on the prior training period.
+   For Fold $k$, hyperparameters $`(W^*, \lambda^*)`$ are selected from the grid $W \in [8, 13]$ and $\lambda_{\text{rel}} \in [0.15, 0.20, 0.25]$ strictly to maximize Sharpe ratio on the prior training period.
 2. **Causal History for Normalization**:
    At test week $t$, the trailing window $W^*$ draws observations from $[t - W^*, t-1]$. Week $t=0$ of Holdout uses the final weeks of Development; no synthetic burn-in or test-period leakage occurs.
 3. **Strictly Matched Out-of-Sample Exposure**:

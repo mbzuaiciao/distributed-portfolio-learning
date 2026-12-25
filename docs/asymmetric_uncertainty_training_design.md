@@ -79,6 +79,6 @@ To verify whether asymmetric uncertainty training resolves the Phase 5 limitatio
 2. **Asymmetric Exposure Attribution**:
    - In holdout simulations, the exposure scale $s_t$ must drop sharply before the worst 10% weeks while remaining elevated ($> 80\%$) during the best 10% weeks.
 3. **Sharpe Expansion**:
-   - Paired block bootstrap test must show that the 95% confidence interval for $\Delta \text{Sharpe} = \text{Sharpe}_{\text{asym}} - \text{Sharpe}_{M0}$ strictly excludes zero.
+   - Paired block bootstrap test must show that the 95% confidence interval for $`\Delta \text{Sharpe} = \text{Sharpe}_{\text{asym}} - \text{Sharpe}_{M0}`$ strictly excludes zero.
 
 This historical design proposed a test of the gap between statistical uncertainty and financial decision utility; it did not demonstrate that the gap was bridged or that specialist collaboration benefits exist.

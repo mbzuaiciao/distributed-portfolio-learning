@@ -69,7 +69,7 @@ We define four non-overlapping, strictly positive components based on the joint 
 In every period $t$, exactly one quadrant is active (or none if $\Delta s_t = 0$ or $r_{\text{base}, t} = 0$):
 $$\Delta r_t = (s_t - c) r_t \equiv L_{\text{avoid}, t} - U_{\text{sac}, t} + U_{\text{cap}, t} - D_{\text{suf}, t}$$
 
-Subtracting incremental transaction costs $\Delta \text{TC}_t = \text{TC}_{\text{policy}, t} - \text{TC}_{\text{constant}, t}$:
+Subtracting incremental transaction costs $`\Delta \text{TC}_t = \text{TC}_{\text{policy}, t} - \text{TC}_{\text{constant}, t}`$:
 $$\Delta \text{PnL}_t = L_{\text{avoid}, t} - U_{\text{sac}, t} + U_{\text{cap}, t} - D_{\text{suf}, t} - \Delta \text{TC}_t$$
 
 Summing over all $T$ periods:
